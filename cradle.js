@@ -193,10 +193,14 @@
     line(center - edge, rail - 6, center + edge, rail - 6, palette.middle);
     line(center - edge, rail - 2, center + edge, rail - 2, palette.ink, 2);
     const highlights = group(-1).concat(group(1));
+    const points = balls.map((_, index) => ballPoint(index));
+    for (const { x, y, pivot } of points) {
+      // Two taut strings meet at the top of each ball.
+      line(pivot - r * .58, rail - 2, x, y - r, palette.line);
+      line(pivot + r * .58, rail - 2, x, y - r, palette.line);
+    }
     for (const [index, ball] of balls.entries()) {
-      const { x, y, pivot } = ballPoint(index);
-      line(pivot - r * .25, rail, x - r * .15, y - r * .92, palette.line);
-      line(pivot + r * .25, rail, x + r * .15, y - r * .92, palette.middle);
+      const { x, y, pivot } = points[index];
       const metal = context.createRadialGradient(x - r * .27, y - r * .38, r * .07, x + r * .06, y + r * .03, r * 1.04);
       metal.addColorStop(0, '#ffffff');
       metal.addColorStop(.48, palette.middle);
