@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Experiments · Experiments in Physics with Dr. Vijay Jadhav.">
+  <title>Experiments • Dr. Vijay Jadhav</title>
+  <script src="preferences.js"></script>
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">VJ</span><span>Dr. Vijay Jadhav</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">About</a>
+        <a href="experiments.html" aria-current="page">Experiments</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="research.html">Research</a>
+        <a href="library.html">Library</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="site-preferences" hidden>
+        <div class="theme-picker">
+          <svg class="nav-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="nav-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13.3A9.2 9.2 0 0 1 10.7 3 9.2 9.2 0 1 0 21 13.3Z"/></svg>
+          <label class="visually-hidden" for="site-theme">Theme</label>
+          <select id="site-theme"><option value="auto">Auto</option><option value="day">Day</option><option value="night">Night</option></select>
+        </div>
+        <button id="site-sound" type="button" aria-label="Sound" aria-pressed="true" title="Mute sound"><svg class="nav-icon icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg><svg class="nav-icon icon-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 10 5 5m0-5-5 5"/></svg><span class="visually-hidden" id="sound-state">Sound on</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap content-section" id="experiments" aria-labelledby="experiments-title">
+      <header class="section-heading">
+        <div><h1 id="experiments-title" class="page-title">Experiments</h1><p>Three setups for measuring motion, light, and electrical signals.</p></div>
+      </header>
+      <div class="experiment-grid">
+        <article class="experiment">
+          <div class="experiment-image image-motion" role="img" aria-label="Illustration of a brass pendulum bob suspended from a bench stand"></div>
+          <div class="experiment-body">
+            <p class="category">Mechanics</p><h3>Measuring gravity</h3>
+            <p>Use a pendulum to estimate the local acceleration due to gravity.</p>
+            <details><summary>Open lab guide</summary><div class="guide">
+              <p><strong>Setup</strong> Stand, string, bob, ruler and stopwatch.</p>
+              <ol><li>Measure from the pivot to the bob’s centre. Displace the bob by 10° or less and release it without a push.</li><li>Time 20 complete swings and divide by 20. Repeat for at least five lengths.</li><li>Fit a line to T² versus L. Estimate g as 4π² divided by the slope.</li></ol>
+              <p><strong>Check</strong> Repeat each timing trial. How does timing more swings affect the uncertainty in T?</p>
+            </div></details>
+          </div>
+        </article>
+        <article class="experiment">
+          <div class="experiment-image image-optics" role="img" aria-label="Illustration of white light dispersed by a glass prism"></div>
+          <div class="experiment-body">
+            <p class="category">Optics</p><h3>Splitting white light</h3>
+            <p>Use a prism to compare how much red and violet light are deflected.</p>
+            <details><summary>Open lab guide</summary><div class="guide">
+              <p><strong>Setup</strong> White LED lamp, narrow slit, glass prism, paper screen and ruler.</p>
+              <ol><li>Align the slit, prism and screen. Mark the beam position on the screen before inserting the prism.</li><li>Rotate the prism until the spectrum is clearly visible. Mark the red and violet positions.</li><li>Move the screen farther away and repeat. Compare the colour separation at both distances.</li></ol>
+              <p><strong>Check</strong> Which colour bends more in ordinary glass? How does slit width affect the edges of the spectrum?</p>
+            </div></details>
+          </div>
+        </article>
+        <article class="experiment">
+          <div class="experiment-image image-circuits" role="img" aria-label="Illustration of a breadboard circuit and an oscilloscope showing a charging curve"></div>
+          <div class="experiment-body">
+            <p class="category">Electronics</p><h3>Timing an RC circuit</h3>
+            <p>Measure the charging curve of a capacitor and test τ = RC.</p>
+            <details><summary>Open lab guide</summary><div class="guide">
+              <p><strong>Setup</strong> Isolated low-voltage DC source, resistor, capacitor, switch and oscilloscope.</p>
+              <ol><li>With power disconnected, wire the resistor and capacitor in series. Follow the capacitor’s voltage rating and polarity markings.</li><li>Connect the scope across the capacitor and use the switch to apply a voltage step from a discharged state.</li><li>Read the time to reach 63.2% of the final voltage. Repeat with a second resistor and compare with RC.</li></ol>
+              <p><strong>Check</strong> Discharge the capacitor through a resistor before changing components. Compare the measured time constants with the component tolerances.</p>
+            </div></details>
+          </div>
+        </article>
+      </div>
+      <p class="page-next">For online readings and data tables, visit the <a href="teaching.html">teaching simulations</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>Dr. Vijay Jadhav · Experiments in Physics</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

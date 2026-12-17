@@ -33,14 +33,19 @@
     const toolbar = document.querySelector('.site-preferences');
     const themeControl = document.querySelector('#site-theme');
     const soundControl = document.querySelector('#site-sound');
-    const navigation = document.querySelectorAll('nav a[href^="#"]');
+    const soundState = document.querySelector('#sound-state');
     let context;
+    let masterGain;
     let recording;
+    let impactNoise;
+    let lastImpact = -Infinity;
 
     function loadClickRecording() {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!context && AudioContext) {
         context = new AudioContext();
+        masterGain = context.createGain();
+        masterGain.connect(context.destination);
         fetch('audio/hi75-soft.mp3')
           .then(response => {
             if (!response.ok) throw new Error('Click recording unavailable');
@@ -60,7 +65,7 @@
         if (!soundOn) return;
         const start = context.currentTime;
         const volume = context.createGain();
-        volume.connect(context.destination);
+        volume.connect(masterGain);
         if (recording) {
           const source = context.createBufferSource();
           source.buffer = recording;
@@ -88,20 +93,51 @@
     }
 
     function renderSound() {
-      soundControl.textContent = soundOn ? 'Sound on' : 'Sound off';
+      soundState.textContent = soundOn ? 'Sound on' : 'Sound off';
       soundControl.setAttribute('aria-pressed', String(soundOn));
+      soundControl.title = soundOn ? 'Mute sound' : 'Enable sound';
+      if (masterGain) masterGain.gain.setValueAtTime(Number(soundOn), context.currentTime);
     }
 
-    function updateNavigation() {
-      for (const link of navigation) {
-        if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
+    function playImpact(speed) {
+      if (!soundOn || context?.state !== 'running') return;
+      const start = context.currentTime;
+      if (start - lastImpact < 0.045) return;
+      lastImpact = start;
+      const strength = Math.min(1, Math.sqrt(speed / 0.7));
+      if (!impactNoise) {
+        impactNoise = context.createBuffer(1, Math.ceil(context.sampleRate * 0.022), context.sampleRate);
+        const data = impactNoise.getChannelData(0);
+        for (let i = 0; i < data.length; i += 1) {
+          data[i] = (2 * Math.random() - 1) * Math.exp(-8 * i / data.length);
+        }
+      }
+      const strike = context.createBufferSource();
+      strike.buffer = impactNoise;
+      const filter = context.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 1300;
+      const transient = context.createGain();
+      transient.gain.value = 0.19 * strength;
+      strike.connect(filter).connect(transient).connect(masterGain);
+      strike.start(start);
+      strike.onended = () => transient.disconnect();
+
+      for (const [frequency, level, decay] of [[2150, .06, .064], [4160, .048, .039], [6840, .026, .025]]) {
+        const resonator = context.createOscillator();
+        const envelope = context.createGain();
+        resonator.frequency.value = frequency;
+        envelope.gain.setValueAtTime(level * strength, start);
+        envelope.gain.exponentialRampToValueAtTime(0.0001, start + decay);
+        resonator.connect(envelope).connect(masterGain);
+        resonator.start(start);
+        resonator.stop(start + decay);
+        resonator.onended = () => envelope.disconnect();
       }
     }
 
     themeControl.value = theme;
     renderSound();
-    updateNavigation();
     toolbar.hidden = false;
 
     themeControl.addEventListener('change', () => {
@@ -122,7 +158,7 @@
       if (!soundControl.contains(event.target)) playClick(true);
     }, { capture: true, passive: true });
 
-    window.addEventListener('hashchange', updateNavigation);
+    window.addEventListener('cradleimpact', event => playImpact(event.detail.speed));
     window.addEventListener('storage', event => {
       if (event.key === themeKey) {
         theme = event.newValue || 'auto';

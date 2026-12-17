@@ -3,14 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dr. Vijay Jadhav’s physics website. Explore hands-on experiments, selected research and a student reading library.">
-  <title>Dr. Vijay Jadhav • Experiments in Physics</title>
+  <meta name="description" content="Experiments in Physics · Experiments in Physics with Dr. Vijay Jadhav.">
+  <title>Experiments in Physics • Dr. Vijay Jadhav</title>
   <script src="preferences.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script src="cradle.js" defer></script>
-  <script src="pendulum.js" defer></script>
-  <script src="diodes.js" defer></script>
-  <script src="geogebra.js" defer></script>
+  <script src="legacy-links.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -18,257 +16,75 @@
     <div class="wrap header-inner">
       <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">VJ</span><span>Dr. Vijay Jadhav</span></a>
       <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#teaching">Teaching</a>
-        <a href="#research">Research</a>
+        <a href="index.html" aria-current="page">About</a>
+        <a href="experiments.html">Experiments</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="research.html">Research</a>
         <a href="library.html">Library</a>
-        <a href="#contact">Contact</a>
+        <a href="contact.html">Contact</a>
       </nav>
       <div class="site-preferences" hidden>
-        <label for="site-theme">Theme</label>
-        <select id="site-theme"><option value="auto">Auto</option><option value="day">Day</option><option value="night">Night</option></select>
-        <button id="site-sound" type="button" aria-label="Click sounds" aria-pressed="true">Sound on</button>
+        <div class="theme-picker">
+          <svg class="nav-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="nav-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13.3A9.2 9.2 0 0 1 10.7 3 9.2 9.2 0 1 0 21 13.3Z"/></svg>
+          <label class="visually-hidden" for="site-theme">Theme</label>
+          <select id="site-theme"><option value="auto">Auto</option><option value="day">Day</option><option value="night">Night</option></select>
+        </div>
+        <button id="site-sound" type="button" aria-label="Sound" aria-pressed="true" title="Mute sound"><svg class="nav-icon icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg><svg class="nav-icon icon-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 10 5 5m0-5-5 5"/></svg><span class="visually-hidden" id="sound-state">Sound on</span></button>
       </div>
     </div>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow">Dr. Vijay Jadhav · B. K. Birla College</p>
-          <h1 aria-label="Experiments in Physics"><span class="hero-line" aria-hidden="true"><span>Experiments</span></span><span class="hero-line" aria-hidden="true"><span>in <em>Physics.</em></span></span></h1>
-          <p class="hero-description">Build a setup, take a measurement, and see how well the physics predicts what happens.</p>
-          <div class="actions">
-            <a class="button primary" href="#experiments">Explore the experiments <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="#research">View research <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <section class="cradle" aria-labelledby="cradle-title">
-          <canvas id="cradle" role="img" aria-label="Five steel balls suspended from a Newton’s cradle"></canvas>
-          <div class="cradle-caption">
-            <h2 id="cradle-title">Newton’s cradle</h2>
-            <p id="cradle-instructions">Drag either end ball outward, then release it.</p>
-            <div class="cradle-controls" hidden>
-              <button type="button" data-cradle-side="-1">Release left</button>
-              <button type="button" data-cradle-side="1">Release right</button>
-              <button type="button" id="cradle-reset">Reset</button>
-            </div>
-            <span class="visually-hidden" id="cradle-status" role="status"></span>
-            <noscript><p>Enable JavaScript to use the cradle.</p></noscript>
-          </div>
-        </section>
-      </div>
-    </section>
-    <section class="wrap content-section" id="experiments" aria-labelledby="experiments-title">
-      <header class="section-heading">
-        <div><h2 id="experiments-title">From the lab bench</h2><p>Three setups for measuring motion, light, and electrical signals.</p></div>
-      </header>
-      <div class="experiment-grid">
-        <article class="experiment">
-          <div class="experiment-image image-motion" role="img" aria-label="Illustration of a brass pendulum bob suspended from a bench stand"></div>
-          <div class="experiment-body">
-            <p class="category">Mechanics</p><h3>Measuring gravity</h3>
-            <p>Use a pendulum to estimate the local acceleration due to gravity.</p>
-            <details><summary>Open lab guide</summary><div class="guide">
-              <p><strong>Setup</strong> Stand, string, bob, ruler and stopwatch.</p>
-              <ol><li>Measure from the pivot to the bob’s centre. Displace the bob by 10° or less and release it without a push.</li><li>Time 20 complete swings and divide by 20. Repeat for at least five lengths.</li><li>Fit a line to T² versus L. Estimate g as 4π² divided by the slope.</li></ol>
-              <p><strong>Check</strong> Repeat each timing trial. How does timing more swings affect the uncertainty in T?</p>
-            </div></details>
-          </div>
-        </article>
-        <article class="experiment">
-          <div class="experiment-image image-optics" role="img" aria-label="Illustration of white light dispersed by a glass prism"></div>
-          <div class="experiment-body">
-            <p class="category">Optics</p><h3>Splitting white light</h3>
-            <p>Use a prism to compare how much red and violet light are deflected.</p>
-            <details><summary>Open lab guide</summary><div class="guide">
-              <p><strong>Setup</strong> White LED lamp, narrow slit, glass prism, paper screen and ruler.</p>
-              <ol><li>Align the slit, prism and screen. Mark the beam position on the screen before inserting the prism.</li><li>Rotate the prism until the spectrum is clearly visible. Mark the red and violet positions.</li><li>Move the screen farther away and repeat. Compare the colour separation at both distances.</li></ol>
-              <p><strong>Check</strong> Which colour bends more in ordinary glass? How does slit width affect the edges of the spectrum?</p>
-            </div></details>
-          </div>
-        </article>
-        <article class="experiment">
-          <div class="experiment-image image-circuits" role="img" aria-label="Illustration of a breadboard circuit and an oscilloscope showing a charging curve"></div>
-          <div class="experiment-body">
-            <p class="category">Electronics</p><h3>Timing an RC circuit</h3>
-            <p>Measure the charging curve of a capacitor and test τ = RC.</p>
-            <details><summary>Open lab guide</summary><div class="guide">
-              <p><strong>Setup</strong> Isolated low-voltage DC source, resistor, capacitor, switch and oscilloscope.</p>
-              <ol><li>With power disconnected, wire the resistor and capacitor in series. Follow the capacitor’s voltage rating and polarity markings.</li><li>Connect the scope across the capacitor and use the switch to apply a voltage step from a discharged state.</li><li>Read the time to reach 63.2% of the final voltage. Repeat with a second resistor and compare with RC.</li></ol>
-              <p><strong>Check</strong> Discharge the capacitor through a resistor before changing components. Compare the measured time constants with the component tolerances.</p>
-            </div></details>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section class="teaching-band" id="teaching" aria-labelledby="teaching-title">
-      <div class="wrap content-section">
-        <header class="section-heading">
-          <div><h2 id="teaching-title">Teaching &amp; simulations</h2><p>Use the models to make a prediction, then compare it with a bench measurement.</p></div>
-        </header>
-        <section class="instrument pendulum-lab" id="pendulum-lab" aria-labelledby="pendulum-title">
-          <div class="instrument-heading">
-            <h3 id="pendulum-title">Simple pendulum</h3>
-            <span>Small-angle model</span>
-          </div>
-          <div class="instrument-display">
-            <canvas id="pendulum" width="540" height="238" role="img" aria-label="Diagram of a pendulum and its equilibrium position"></canvas>
-            <div class="readout"><span>Predicted period</span><output id="period" for="length gravity">1.74 s</output></div>
-            <span class="formula" aria-label="T equals two pi times the square root of L over g">T = 2π√(L/g)</span>
-          </div>
-          <div class="controls">
-            <div class="slider-control">
-              <label for="length">Length <output id="length-value" for="length">0.75 m</output></label>
-              <input id="length" type="range" min="0.25" max="1.50" step="0.05" value="0.75">
-            </div>
-            <div class="gravity-control">
-              <label for="gravity">Gravity</label>
-              <select id="gravity">
-                <option value="9.81">Earth</option><option value="1.62">Moon</option><option value="3.71">Mars</option>
-              </select>
-            </div>
-            <button id="play" class="play-button" type="button">Start</button>
-          </div>
-          <noscript><p class="model-note">Enable JavaScript to change the pendulum length and gravity.</p></noscript>
-        </section>
-        <div class="teaching-grid">
-          <article class="learning-card">
-            <p class="category">Mechanics</p>
-            <h3>From prediction to measurement</h3>
-            <p>Change the string length and gravity. Compare the predicted periods on Earth and the Moon, then use the lab guide to measure the period on a real setup.</p>
-            <a class="text-link" href="#experiments">Find the pendulum lab guide ↑</a>
-          </article>
-          <article class="learning-card" id="geogebra">
-            <p class="category">Mathematical physics</p>
-            <h3>Visualizing equations with GeoGebra</h3>
-            <p>Explore simple harmonic motion. In the graphing calculator, enter <code>f(x) = a cos(b x + c)</code> and add sliders for <code>a</code>, <code>b</code> and <code>c</code>. Set <code>b &gt; 0</code> and see which slider changes amplitude, period or phase.</p>
-            <div class="teaching-links">
-              <a class="text-link" href="https://www.geogebra.org/m/uwepeuxq">Simple harmonic motion activity ↗</a>
-              <a class="text-link" href="https://www.geogebra.org/graphing">Graphing calculator ↗</a>
-              <a class="text-link" href="https://www.geogebra.org/u/vijayjadhav">Dr. Jadhav’s GeoGebra profile ↗</a>
-            </div>
-          </article>
-        </div>
-        <div class="learning-card geo-panel">
-          <button class="button secondary" type="button" id="launch-geogebra" hidden>Load interactive GeoGebra graph</button>
-          <p class="model-note" id="geogebra-status" role="status"></p>
-          <div id="geogebra-graph" aria-label="Interactive GeoGebra graph of a cosine function"></div>
-        </div>
-        <article class="learning-card diode-card" id="diode-lab" aria-labelledby="diode-title">
-          <div class="diode-explainer">
-            <p class="category">Electronics</p>
-            <h3 id="diode-title">Diode I–V characteristics</h3>
-            <p>Compare a silicon diode, a Schottky diode, a red LED and a 5.1 V Zener. Sweep the voltage to see how current changes under forward and reverse bias.</p>
-            <p class="diode-reading">Modelled current <output id="diode-current" for="diode-type diode-voltage">+0.36 mA</output></p>
-            <p id="diode-note" class="model-note"></p>
-            <a class="text-link" href="https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices">Read about semiconductor devices ↗</a>
-          </div>
-          <div>
-            <canvas id="diode-chart" role="img" aria-label="Modelled diode current in milliamperes versus voltage in volts"></canvas>
-            <div class="diode-controls">
-              <label for="diode-type">Diode
-                <select id="diode-type"><option value="silicon">Silicon</option><option value="schottky">Schottky</option><option value="led">Red LED</option><option value="zener">5.1 V Zener</option></select>
-              </label>
-              <label for="diode-voltage">Voltage <output id="diode-voltage-value" for="diode-voltage">+0.55 V</output>
-                <input id="diode-voltage" type="range" min="-1" max="0.77" step="0.01" value="0.55">
-              </label>
-            </div>
-            <p class="model-note">Illustrative curves with representative parameters. Real devices vary with part number and temperature.</p>
-            <noscript><p>Enable JavaScript to sweep the voltage and compare diode curves.</p></noscript>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section class="research-band" id="research" aria-labelledby="research-title">
-      <div class="wrap content-section research-layout">
-        <div class="section-heading research-intro">
-          <div><h2 id="research-title">Research &amp; publications</h2><p>Change a material in a controlled way, measure how it responds, and test an explanation against more than one kind of evidence.</p></div>
-          <a class="text-link" href="https://scholar.google.com/citations?user=REaVY_MAAAAJ&amp;hl=en">Google Scholar profile <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="research-projects">
-          <article class="learning-card">
-            <h3>Ion beams and material defects</h3>
-            <p>Ion irradiation experiments look at how a controlled beam changes a material. Work on polyimide compared how its surface, optical absorption and structure changed with silver-ion exposure. Studies on silicon dioxide films looked for vacancy defects after silicon-ion implantation.</p>
-            <a class="text-link" href="https://doi.org/10.1016/j.surfcoat.2009.02.078">Polyimide irradiation study ↗</a>
-          </article>
-          <article class="learning-card">
-            <h3>Crystal growth and characterization</h3>
-            <p>Work on antimony sulphoiodide used chemical vapour deposition to grow needle-shaped crystals. X-ray diffraction, electron microscopy and Raman spectroscopy supplied different clues about what grew and how it was structured.</p>
-            <a class="text-link" href="https://doi.org/10.3126/jncs.v30i0.9381">Crystal growth study ↗</a>
-          </article>
-          <article class="learning-card">
-            <h3>Materials for batteries and fuel cells</h3>
-            <p>Battery studies examine how electrode composition and changes during cycling affect performance. Related fuel-cell research asks how electrode structure or catalyst composition affects the electrical and electrochemical response.</p>
-            <div class="teaching-links"><a class="text-link" href="https://doi.org/10.1021/acs.jpcc.5c04055">Zinc-ion battery study ↗</a><a class="text-link" href="https://doi.org/10.1016/j.jpowsour.2025.237173">Fuel-cell catalyst study ↗</a></div>
-          </article>
-        </div>
-        <div class="papers">
-          <h3 class="subheading">Selected publications</h3>
-          <article class="paper">
-            <p class="paper-year">2025</p>
-            <div><h3>Hexagonal Cadmium Sulfide Cathode for Aqueous Zinc-Ion Battery: Study of Zinc-Sulfide Formation and Zn/CdS Battery Stability</h3><p>DS Nilegave, GY Shaikh, AR Pathan, SS Girawale, SR Newaskar, ...</p><p><cite>The Journal of Physical Chemistry C 129 (42), 18877-18886</cite></p>
-              <a class="text-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=REaVY_MAAAAJ&amp;citation_for_view=REaVY_MAAAAJ:9ZlFYXVOiuMC" aria-label="Google Scholar record for Hexagonal Cadmium Sulfide Cathode for Aqueous Zinc-Ion Battery: Study of Zinc-Sulfide Formation and Zn/CdS Battery Stability">Scholar record <span aria-hidden="true">↗</span></a> <a class="text-link" href="https://doi.org/10.1021/acs.jpcc.5c04055">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="paper">
-            <p class="paper-year">2025</p>
-            <div><h3>Neem-derived carbon-cobalt oxide composite (Co₃O₄@NC): A sustainable and cost-effective catalyst for oxygen reduction in fuel cells</h3><p>D. Nagane, D. Nilegave, S. Girawale, S. Patil, G. Shaikh, V. Jadhav, P. Vairale, A. Pathak, S. P. Patole and S. Jadkar</p><p><cite>Journal of Power Sources 645, 237173</cite></p>
-              <a class="text-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=REaVY_MAAAAJ&amp;citation_for_view=REaVY_MAAAAJ:mVmsd5A6BfQC">Scholar record <span aria-hidden="true">↗</span></a> <a class="text-link" href="https://doi.org/10.1016/j.jpowsour.2025.237173">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="paper">
-            <p class="paper-year">2024</p>
-            <div><h3>Solution-processed, cost-effective synthesis of MOF-199 and its application to aqueous rechargeable aluminum-ion pouch cell battery</h3><p>SS Girawale, DS Nilegave, GY Shaikh, D Nagane, SA Sahu, ...</p><p><cite>Journal of Solid State Electrochemistry 28 (9), 3077-3086</cite></p>
-              <a class="text-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=REaVY_MAAAAJ&amp;citation_for_view=REaVY_MAAAAJ:4DMP91E08xMC" aria-label="Google Scholar record for Solution-processed, cost-effective synthesis of MOF-199 and its application to aqueous rechargeable aluminum-ion pouch cell battery">Scholar record <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="paper">
-            <p class="paper-year">2022</p>
-            <div><h3>CNFs from linseeds oil: a potential source of X-band microwave absorbers</h3><p>DE Kshirsagar, H Dubey, V Puri, V Jadhav, M Sharon</p><p><cite>Materials Advances 3 (9), 3989-3993</cite></p>
-              <a class="text-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=REaVY_MAAAAJ&amp;citation_for_view=REaVY_MAAAAJ:kNdYIx-mwKoC" aria-label="Google Scholar record for CNFs from linseeds oil: a potential source of X-band microwave absorbers">Scholar record <span aria-hidden="true">↗</span></a> <a class="text-link" href="https://doi.org/10.1039/D1MA01252E">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <details class="more-papers"><summary>Show more publications</summary><article class="paper">
-            <p class="paper-year">2020</p>
-            <div><h3>Silicon negative ion implantation induced vacancy defects in thermally grown SiO2 thin films</h3><p>SB Vishwakarma, SK Dubey, RL Dubey, A Yadav, V Jadhav, V Bambole, ...</p><p><cite>Radiation Effects and Defects in Solids 175 (7-8), 695-703</cite></p>
-              <a class="text-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=REaVY_MAAAAJ&amp;citation_for_view=REaVY_MAAAAJ:8k81kl-MbHgC" aria-label="Google Scholar record for Silicon negative ion implantation induced vacancy defects in thermally grown SiO2 thin films">Scholar record <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="paper">
-            <p class="paper-year">2012</p>
-            <div><h3>Synthesis of Antimony Sulphoiodide by CVD and its Characterization</h3><p>H. K. Dubey, L. P. Deshmukh, D. E. Kshirsagar, V. S. Jadhav, Madhuri Sharon and Maheshwar Sharon</p><p><cite>Journal of Nepal Chemical Society 30, 111–117</cite></p>
-              <a class="text-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=REaVY_MAAAAJ&amp;citation_for_view=REaVY_MAAAAJ:zYLM7Y9cAGgC">Scholar record <span aria-hidden="true">↗</span></a> <a class="text-link" href="https://doi.org/10.3126/jncs.v30i0.9381">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="paper">
-            <p class="paper-year">2020</p>
-            <div><h3>Influence of microbial fuel cell with porous anode on voltage generation, chemical oxygen demand, chloride content and total dissolved solids</h3><p>D Chaudhari, H Dubey, D Kshirsagar, V Jadhav</p><p><cite>Water Science and Technology 82 (7), 1285-1295</cite></p>
-              <a class="text-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=REaVY_MAAAAJ&amp;citation_for_view=REaVY_MAAAAJ:MXK_kJrjxJIC" aria-label="Google Scholar record for Influence of microbial fuel cell with porous anode on voltage generation, chemical oxygen demand, chloride content and total dissolved solids">Scholar record <span aria-hidden="true">↗</span></a> <a class="text-link" href="https://doi.org/10.2166/wst.2020.380">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="paper">
-            <p class="paper-year">2009</p>
-            <div><h3>Surface and structural changes in polyimide by 100 MeV Ag7+ ion irradiation</h3><p>NL Mathakari, VS Jadhav, D Kanjilal, VN Bhoraskar, SD Dhole</p><p><cite>Surface and Coatings Technology 203 (17-18), 2620-2624</cite></p>
-              <a class="text-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=REaVY_MAAAAJ&amp;citation_for_view=REaVY_MAAAAJ:WF5omc3nYNoC" aria-label="Google Scholar record for Surface and structural changes in polyimide by 100 MeV Ag7+ ion irradiation">Scholar record <span aria-hidden="true">↗</span></a>
-            </div>
-          </article></details>
-        </div>
-      </div>
-    </section>
-    <section class="wrap content-section profile-layout" id="about" aria-labelledby="about-title">
-      <img class="profile-photo" src="vijay-jadhav-portrait.png" alt="Portrait of Dr. Vijay Jadhav" width="526" height="516" loading="lazy">
+    <section class="wrap content-section profile-layout about-first" id="about" aria-labelledby="about-title">
+      <img class="profile-photo" src="vijay-jadhav-portrait.png" alt="Portrait of Dr. Vijay Jadhav" width="526" height="516" fetchpriority="high">
       <div>
-        <h2 id="about-title">About Dr. Vijay Jadhav</h2>
+        <p class="eyebrow">Experiments in Physics · B. K. Birla College</p>
+        <h1 id="about-title">Dr. Vijay <em>Jadhav</em></h1>
         <p>Dr. Vijay Jadhav teaches physics at B. K. Birla College of Arts, Science and Commerce in Kalyan. His research spans the effects of ion irradiation on materials, crystal growth and the behaviour of electrodes in batteries and fuel cells. His Google Scholar profile also lists density functional theory and computational physics among his interests.</p>
         <p>This site brings those interests into the classroom through bench experiments, interactive models and a reading library. The lab guides ask students to make a prediction, collect data and explain where the measurements depart from the model.</p>
         <a class="text-link" href="https://bkbirlacollegekalyan.irins.org/profile/450717">Institutional profile <span aria-hidden="true">↗</span></a>
       </div>
     </section>
-    <section class="contact-band" id="contact" aria-labelledby="contact-title">
-      <div class="wrap content-section contact-layout">
-        <div><h2 id="contact-title">Contact</h2><p>Department of Physics<br>B. K. Birla College of Arts, Science and Commerce, Kalyan</p></div>
-        <a class="button primary" href="mailto:vijay.jadhav@bkbck.edu.in">vijay.jadhav@bkbck.edu.in <span aria-hidden="true">↗</span></a>
+    <section class="teaching-band" id="cradle-lab" aria-labelledby="cradle-title">
+      <div class="wrap content-section cradle-lab-layout">
+        <header class="section-heading">
+          <div><h2 id="cradle-title">Newton’s cradle</h2><p>Pull back one or more balls. While they swing, grab a ball to hold it and see what the others do.</p></div>
+        </header>
+        <div class="instrument cradle-bench">
+          <canvas id="cradle" role="img" aria-label="Five interactive balls in a Newton’s cradle. Use the controls to release or hold them."></canvas>
+          <div class="cradle-controls lab-controls" hidden>
+            <label for="cradle-count">Balls to pull<select id="cradle-count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <button type="button" data-cradle-side="-1">Pull and release left</button>
+            <button type="button" data-cradle-side="1">Pull and release right</button>
+            <label for="cradle-ball">Ball to hold<select id="cradle-ball"><option value="0">1 · leftmost</option><option value="1">2</option><option value="2">3 · centre</option><option value="3">4</option><option value="4">5 · rightmost</option></select></label>
+            <button type="button" id="cradle-grip">Hold ball</button>
+            <button type="button" id="cradle-pause">Pause</button>
+            <button type="button" id="cradle-reset">Reset</button>
+          </div>
+          <dl class="lab-readings cradle-readings">
+            <div><dt>Horizontal momentum</dt><dd><output id="cradle-momentum">0.000 kg·m/s</output></dd></div>
+            <div><dt>Kinetic energy</dt><dd><output id="cradle-kinetic">0.0 mJ</output></dd></div>
+            <div><dt>Gravitational potential energy</dt><dd><output id="cradle-potential">0.0 mJ</output></dd></div>
+            <div><dt>Last closing speed</dt><dd><output id="cradle-impact">0.00 m/s</output></dd></div>
+          </dl>
+          <p class="model-note">Five 55 g balls on 24 cm strings. Rightward momentum is positive. The model allows small losses during contact. Pulling or holding a ball applies an external force. <a href="https://doi.org/10.1119/1.1783898">The contact model ↗</a></p>
+          <span class="visually-hidden" id="cradle-status" role="status"></span>
+          <noscript><p>Enable JavaScript to use the cradle.</p></noscript>
+        </div>
+      </div>
+    </section>
+    <section class="wrap content-section quote-section" id="stories" aria-labelledby="stories-title">
+      <h2 id="stories-title">Words to work by</h2>
+      <div class="quote-grid">
+        <article class="learning-card">
+          <figure><blockquote>“If I have seen further it is by standing on the shoulders of giants.”</blockquote><figcaption>Isaac Newton · Letter to Robert Hooke, 1676</figcaption></figure>
+          <p>Newton wrote this in an exchange about optics with Hooke. The image was already centuries old. It fits a habit worth bringing to the laboratory. Read how someone else made the measurement, then improve one part of it.</p>
+          <a class="text-link" href="https://newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018">The Newton Project at Oxford ↗</a>
+        </article>
+        <article class="learning-card">
+          <figure><blockquote>“Nothing is too wonderful to be true, if it be consistent with the laws of nature.”</blockquote><figcaption>Michael Faraday · Laboratory notebook, 1849</figcaption></figure>
+          <p>Faraday followed this line by saying that experiment is the best way to test that consistency. In his Christmas Lectures, a candle was enough to begin investigating combustion and the gases involved. Start with something ordinary and ask a question you can test.</p>
+          <p class="teaching-links"><a class="text-link" href="https://www.gutenberg.org/cache/epub/74864/pg74864-images.html">Notebook quotation ↗</a><a class="text-link" href="https://www.gutenberg.org/ebooks/14474">Faraday’s candle lectures ↗</a></p>
+        </article>
       </div>
     </section>
   </main>
