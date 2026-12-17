@@ -7,6 +7,8 @@
   <title>Dr. Vijay Jadhav • Experiments in Physics</title>
   <link rel="stylesheet" href="styles.css">
   <script src="pendulum.js" defer></script>
+  <script src="diodes.js" defer></script>
+  <script src="geogebra.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -14,10 +16,11 @@
     <div class="wrap header-inner">
       <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">VJ</span><span>Dr. Vijay Jadhav</span></a>
       <nav aria-label="Main navigation">
-        <a href="#experiments">Experiments</a>
+        <a href="#about">About</a>
+        <a href="#teaching">Teaching</a>
         <a href="#research">Research</a>
         <a href="library.html">Library</a>
-        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -33,7 +36,7 @@
             <a class="button secondary" href="#research">View research <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <section class="instrument" aria-labelledby="pendulum-title">
+        <section class="instrument" id="pendulum-lab" aria-labelledby="pendulum-title">
           <div class="instrument-heading">
             <h2 id="pendulum-title">Simple pendulum</h2>
             <span>Small-angle model</span>
@@ -103,13 +106,84 @@
         </article>
       </div>
     </section>
+    <section class="teaching-band" id="teaching" aria-labelledby="teaching-title">
+      <div class="wrap content-section">
+        <header class="section-heading">
+          <div><h2 id="teaching-title">Teaching &amp; simulations</h2><p>Use the models to make a prediction, then compare it with a bench measurement.</p></div>
+        </header>
+        <div class="teaching-grid">
+          <article class="learning-card">
+            <p class="category">Mechanics</p>
+            <h3>Simple pendulum</h3>
+            <p>Change the string length and gravity. Compare the predicted periods on Earth and the Moon, then use the lab guide to measure the period on a real setup.</p>
+            <a class="text-link" href="#pendulum-lab">Open the pendulum simulator ↑</a>
+          </article>
+          <article class="learning-card" id="geogebra">
+            <p class="category">Mathematical physics</p>
+            <h3>Visualizing equations with GeoGebra</h3>
+            <p>Explore simple harmonic motion. In the graphing calculator, enter <code>f(x) = a cos(b x + c)</code> and add sliders for <code>a</code>, <code>b</code> and <code>c</code>. Set <code>b &gt; 0</code> and see which slider changes amplitude, period or phase.</p>
+            <div class="teaching-links">
+              <a class="text-link" href="https://www.geogebra.org/m/uwepeuxq">Simple harmonic motion activity ↗</a>
+              <a class="text-link" href="https://www.geogebra.org/graphing">Graphing calculator ↗</a>
+              <a class="text-link" href="https://www.geogebra.org/u/vijayjadhav">Dr. Jadhav’s GeoGebra profile ↗</a>
+            </div>
+          </article>
+        </div>
+        <div class="learning-card geo-panel">
+          <button class="button secondary" type="button" id="launch-geogebra" hidden>Load interactive GeoGebra graph</button>
+          <p class="model-note" id="geogebra-status" role="status"></p>
+          <div id="geogebra-graph" aria-label="Interactive GeoGebra graph of a cosine function"></div>
+        </div>
+        <article class="learning-card diode-card" id="diode-lab" aria-labelledby="diode-title">
+          <div class="diode-explainer">
+            <p class="category">Electronics</p>
+            <h3 id="diode-title">Diode I–V characteristics</h3>
+            <p>Compare a silicon diode, a Schottky diode, a red LED and a 5.1 V Zener. Sweep the voltage to see how current changes under forward and reverse bias.</p>
+            <p class="diode-reading">Modelled current <output id="diode-current" for="diode-type diode-voltage">+0.36 mA</output></p>
+            <p id="diode-note" class="model-note"></p>
+            <a class="text-link" href="https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices">Read about semiconductor devices ↗</a>
+          </div>
+          <div>
+            <canvas id="diode-chart" role="img" aria-label="Modelled diode current in milliamperes versus voltage in volts"></canvas>
+            <div class="diode-controls">
+              <label for="diode-type">Diode
+                <select id="diode-type"><option value="silicon">Silicon</option><option value="schottky">Schottky</option><option value="led">Red LED</option><option value="zener">5.1 V Zener</option></select>
+              </label>
+              <label for="diode-voltage">Voltage <output id="diode-voltage-value" for="diode-voltage">+0.55 V</output>
+                <input id="diode-voltage" type="range" min="-1" max="0.77" step="0.01" value="0.55">
+              </label>
+            </div>
+            <p class="model-note">Illustrative curves with representative parameters. Real devices vary with part number and temperature.</p>
+            <noscript><p>Enable JavaScript to sweep the voltage and compare diode curves.</p></noscript>
+          </div>
+        </article>
+      </div>
+    </section>
     <section class="research-band" id="research" aria-labelledby="research-title">
       <div class="wrap content-section research-layout">
         <div class="section-heading research-intro">
-          <div><h2 id="research-title">Research</h2><p>Materials science, density functional theory, energy and computational physics.</p></div>
+          <div><h2 id="research-title">Research &amp; publications</h2><p>Change a material in a controlled way, measure how it responds, and test an explanation against more than one kind of evidence.</p></div>
           <a class="text-link" href="https://scholar.google.com/citations?user=REaVY_MAAAAJ&amp;hl=en">Google Scholar profile <span aria-hidden="true">↗</span></a>
         </div>
+        <div class="research-projects">
+          <article class="learning-card">
+            <h3>Ion beams and material defects</h3>
+            <p>Ion irradiation experiments look at how a controlled beam changes a material. Work on polyimide compared how its surface, optical absorption and structure changed with silver-ion exposure. Studies on silicon dioxide films looked for vacancy defects after silicon-ion implantation.</p>
+            <a class="text-link" href="https://doi.org/10.1016/j.surfcoat.2009.02.078">Polyimide irradiation study ↗</a>
+          </article>
+          <article class="learning-card">
+            <h3>Crystal growth and characterization</h3>
+            <p>Work on antimony sulphoiodide used chemical vapour deposition to grow needle-shaped crystals. X-ray diffraction, electron microscopy and Raman spectroscopy supplied different clues about what grew and how it was structured.</p>
+            <a class="text-link" href="https://doi.org/10.3126/jncs.v30i0.9381">Crystal growth study ↗</a>
+          </article>
+          <article class="learning-card">
+            <h3>Materials for batteries and fuel cells</h3>
+            <p>Battery studies examine how electrode composition and changes during cycling affect performance. Related fuel-cell research asks how electrode structure or catalyst composition affects the electrical and electrochemical response.</p>
+            <div class="teaching-links"><a class="text-link" href="https://doi.org/10.1021/acs.jpcc.5c04055">Zinc-ion battery study ↗</a><a class="text-link" href="https://doi.org/10.1016/j.jpowsour.2025.237173">Fuel-cell catalyst study ↗</a></div>
+          </article>
+        </div>
         <div class="papers">
+          <h3 class="subheading">Selected publications</h3>
           <article class="paper">
             <p class="paper-year">2025</p>
             <div><h3>Hexagonal Cadmium Sulfide Cathode for Aqueous Zinc-Ion Battery: Study of Zinc-Sulfide Formation and Zn/CdS Battery Stability</h3><p>DS Nilegave, GY Shaikh, AR Pathan, SS Girawale, SR Newaskar, ...</p><p><cite>The Journal of Physical Chemistry C 129 (42), 18877-18886</cite></p>
@@ -161,17 +235,20 @@
         </div>
       </div>
     </section>
-    <section class="wrap content-section about-layout" id="about" aria-labelledby="about-title">
+    <section class="wrap content-section profile-layout" id="about" aria-labelledby="about-title">
+      <img class="profile-photo" src="vijay-jadhav-portrait.png" alt="Portrait of Dr. Vijay Jadhav" width="526" height="516" loading="lazy">
       <div>
         <h2 id="about-title">About Dr. Vijay Jadhav</h2>
-        <p>Dr. Vijay Jadhav is a physics faculty member at B. K. Birla College of Arts, Science and Commerce, Kalyan. His published work includes the effects of ion irradiation on materials and studies of electrode materials for batteries and fuel cells.</p>
+        <p>Dr. Vijay Jadhav teaches physics at B. K. Birla College of Arts, Science and Commerce in Kalyan. His research spans the effects of ion irradiation on materials, crystal growth and the behaviour of electrodes in batteries and fuel cells. His Google Scholar profile also lists density functional theory and computational physics among his interests.</p>
+        <p>This site brings those interests into the classroom through bench experiments, interactive models and a reading library. The lab guides ask students to make a prediction, collect data and explain where the measurements depart from the model.</p>
         <a class="text-link" href="https://bkbirlacollegekalyan.irins.org/profile/450717">Institutional profile <span aria-hidden="true">↗</span></a>
       </div>
-      <aside class="library-promo">
-        <h3>Reading library</h3>
-        <p>Browse textbooks and references for physics, electronics, mathematics and computing.</p>
-        <a class="button secondary" href="library.html">Browse books <span aria-hidden="true">→</span></a>
-      </aside>
+    </section>
+    <section class="contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="wrap content-section contact-layout">
+        <div><h2 id="contact-title">Contact</h2><p>Department of Physics<br>B. K. Birla College of Arts, Science and Commerce, Kalyan</p></div>
+        <a class="button primary" href="mailto:vijay.jadhav@bkbck.edu.in">vijay.jadhav@bkbck.edu.in <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><span>Dr. Vijay Jadhav · Experiments in Physics</span><a href="#top">Back to top ↑</a></div></footer>

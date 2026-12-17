@@ -141,3 +141,71 @@ summary { color: var(--mint); font-weight: 650; cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* Teaching, research and profile */
+.teaching-band, .contact-band { background: var(--deeper); border-top: 1px solid var(--line); }
+.teaching-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.learning-card { min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); padding: clamp(1rem, 2.6vw, 1.75rem); }
+.learning-card h3, .subheading { margin: .3rem 0 .55rem; font: 1.65rem/1.15 var(--display); }
+.learning-card p:not(.category), .profile-layout p, .contact-layout p { color: var(--muted); margin-bottom: .65rem; }
+.learning-card code { color: var(--ink); overflow-wrap: anywhere; }
+.teaching-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.geo-panel { margin-bottom: 1rem; }
+.geo-panel button { background: transparent; color: var(--mint); cursor: pointer; }
+.geo-panel button:disabled { cursor: default; }
+.geo-panel:has(button[hidden]) { display: none; }
+#geogebra-graph { overflow: auto; }
+#geogebra-status:empty { display: none; }
+.diode-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.25rem; }
+.diode-explainer { align-self: center; }
+.diode-reading { padding-top: .4rem; }
+.diode-reading output { display: block; color: var(--gold); font: 1.7rem var(--mono); margin-top: .2rem; }
+#diode-chart { display: block; width: 100%; height: 260px; background: #111d24; border: 1px solid #385053; border-radius: 6px; }
+.diode-controls { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: .85rem; margin-top: .75rem; }
+.diode-controls label { display: grid; grid-template-columns: 1fr auto; gap: .25rem .35rem; color: var(--muted); font-size: .85rem; }
+.diode-controls output { color: var(--mint); font-family: var(--mono); }
+.diode-controls select, .diode-controls input { grid-column: 1 / -1; width: 100%; margin: 0; min-height: 42px; }
+.diode-controls select { border: 1px solid #4c6165; border-radius: 5px; color: var(--ink); background: #101b22; padding: .4rem; font: inherit; }
+.diode-controls input { accent-color: var(--mint); }
+.research-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.2rem clamp(1.5rem, 4vw, 3.6rem); }
+.research-projects { display: grid; gap: .75rem; }
+.papers { grid-column: 2; }
+.profile-layout { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); align-items: center; gap: clamp(1.5rem, 6vw, 5.5rem); }
+.profile-photo { display: block; width: 100%; height: auto; max-width: 340px; border: 1px solid var(--line); border-radius: 12px; }
+.profile-layout p, .contact-layout p { margin-top: .7rem; max-width: 62ch; }
+.contact-layout { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
+.contact-layout .button { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .research-layout, .diode-card, .profile-layout { grid-template-columns: minmax(0, 1fr); }
+  .papers { grid-column: 1; }
+  .profile-photo { max-width: 240px; }
+}
+@media (max-width: 480px) {
+  .teaching-grid { grid-template-columns: 1fr; }
+  #diode-chart { height: 230px; }
+}
+
+/* Book covers and PDF links */
+.book-grid { gap: .95rem; }
+.book { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: .85rem; align-content: start; }
+.book-body { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+.book h2 { font-size: 1.23rem; }
+.book .author { padding-bottom: .35rem; }
+.book-jacket { display: block; width: 100%; aspect-ratio: 18 / 25; border-radius: 4px 6px 6px 4px; overflow: hidden; box-shadow: 0 3px 12px #08101377; }
+.book-jacket--scan {
+  background-image: url('book-covers.webp');
+  background-repeat: no-repeat;
+  background-position: var(--cover-x) var(--cover-y);
+  background-size: 600% 400%;
+}
+.book-jacket--designed { display: grid; align-content: center; padding: .5rem .4rem .5rem .6rem; color: #f4ead5; background: repeating-linear-gradient(145deg, #ffffff0e 0px 1px, transparent 1px 8px), linear-gradient(90deg, #111724 0 9%, var(--book-tint, #235351) 9%); }
+.book-jacket--designed span { text-wrap: balance; font: .71rem/1.16 var(--display); border-block: 1px solid #f4ead555; padding-block: .35rem; }
+.book[data-subject="Electronics"] { --book-tint: #714c36; }
+.book[data-subject="Computing and maths"] { --book-tint: #344d74; }
+.book[data-subject="Materials and energy"] { --book-tint: #66572e; }
+.book[data-subject="General reading"] { --book-tint: #62405c; }
+.book-file-info { color: var(--muted); font: .72rem/1.45 var(--mono); margin: .2rem 0 .5rem; }
+.book-links { display: flex; flex-wrap: wrap; gap: .2rem .72rem; align-items: center; margin-top: auto; }
+.book-links .text-link { display: inline-block; margin: 0; font-size: .83rem; }
+@media (max-width: 390px) {
+  .book { grid-template-columns: 72px minmax(0, 1fr); padding: .85rem; gap: .65rem; }
+}
