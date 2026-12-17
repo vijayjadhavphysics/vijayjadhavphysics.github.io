@@ -65,9 +65,12 @@ function drawDiode() {
   const xAt = value => left + (value - model.min) / (model.max - model.min) * (right - left);
   const yAt = value => top + (maxCurrent - value) / (maxCurrent - minCurrent) * (bottom - top);
 
-  ctxDiode.font = '11px Consolas, monospace';
-  ctxDiode.fillStyle = '#b8c7c8';
-  ctxDiode.strokeStyle = '#34444b';
+  const tokens = getComputedStyle(chart);
+  const ink = tokens.getPropertyValue('--ink').trim();
+  const muted = tokens.getPropertyValue('--muted').trim();
+  ctxDiode.font = '12px ' + tokens.getPropertyValue('--display');
+  ctxDiode.fillStyle = muted;
+  ctxDiode.strokeStyle = tokens.getPropertyValue('--line').trim();
   ctxDiode.textAlign = 'right';
   ctxDiode.textBaseline = 'middle';
   for (const tick of [-20, -10, 0, 10, 20]) {
@@ -94,7 +97,7 @@ function drawDiode() {
   ctxDiode.textAlign = 'right';
   ctxDiode.fillText('V (V)', width - 10, height - 9);
 
-  ctxDiode.strokeStyle = '#a6e3d1';
+  ctxDiode.strokeStyle = ink;
   ctxDiode.lineWidth = 2;
   ctxDiode.beginPath();
   for (let step = 0; step <= 300; step += 1) {
@@ -106,7 +109,7 @@ function drawDiode() {
   }
   ctxDiode.stroke();
 
-  ctxDiode.fillStyle = '#f1cc87';
+  ctxDiode.fillStyle = muted;
   ctxDiode.beginPath();
   ctxDiode.arc(xAt(voltage), yAt(current), 5, 0, 2 * Math.PI);
   ctxDiode.fill();
@@ -124,4 +127,6 @@ function setDiode() {
 diodeType.addEventListener('change', setDiode);
 voltageSlider.addEventListener('input', drawDiode);
 new ResizeObserver(drawDiode).observe(chart);
+window.addEventListener('physicsthemechange', drawDiode);
+document.fonts.ready.then(drawDiode);
 setDiode();
