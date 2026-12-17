@@ -24,10 +24,12 @@
   const stepSize = 1 / 14000;
   const maxLift = 0.57;
   const balls = Array.from({ length: 5 }, (_, index) => ({
-    pivot: (index - 2) * 2 * radius, angle: 0, omega: 0, held: false,
-    x: 0, y: 0, vx: 0, vy: 0, sin: 0, cos: 1, acceleration: 0, touching: false
+    pivot: (index - 2) * 2 * radius, angle: 0, omega: 0, depth: 0, depthRate: 0, held: false,
+    x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0,
+    sin: 0, cos: 1, sinDepth: 0, cosDepth: 1, acceleration: 0, depthAcceleration: 0
   }));
   const keyboardHolds = new Set();
+  const touching = new Set();
   let geometry;
   let palette;
   let frame = null;
@@ -49,41 +51,64 @@
     for (const ball of balls) {
       ball.sin = Math.sin(ball.angle);
       ball.cos = Math.cos(ball.angle);
-      ball.x = ball.pivot + length * ball.sin;
-      ball.y = length * ball.cos;
-      ball.vx = length * ball.cos * ball.omega;
-      ball.vy = -length * ball.sin * ball.omega;
-      ball.acceleration = -gravity / length * ball.sin - airDrag * ball.omega;
+      ball.sinDepth = Math.sin(ball.depth);
+      ball.cosDepth = Math.cos(ball.depth);
+      ball.x = ball.pivot + length * ball.sin * ball.cosDepth;
+      ball.y = length * ball.cos * ball.cosDepth;
+      ball.z = length * ball.sinDepth;
+      ball.vx = length * (ball.cos * ball.cosDepth * ball.omega - ball.sin * ball.sinDepth * ball.depthRate);
+      ball.vy = -length * (ball.sin * ball.cosDepth * ball.omega + ball.cos * ball.sinDepth * ball.depthRate);
+      ball.vz = length * ball.cosDepth * ball.depthRate;
+      ball.acceleration = (-gravity / length * ball.sin + 2 * ball.sinDepth * ball.omega * ball.depthRate) / ball.cosDepth - airDrag * ball.omega;
+      ball.depthAcceleration = -gravity / length * ball.cos * ball.sinDepth
+        - ball.sinDepth * ball.cosDepth * ball.omega ** 2 - airDrag * ball.depthRate;
     }
-    for (let index = 0; index < balls.length - 1; index += 1) {
-      const left = balls[index];
-      const right = balls[index + 1];
-      const dx = right.x - left.x;
-      const dy = right.y - left.y;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-      const overlap = 2 * radius - distance;
-      if (overlap <= 0 || distance < 1e-6) {
-        if (overlap < -1e-6) left.touching = false;
-        continue;
+    for (let first = 0; first < balls.length - 1; first += 1) {
+      for (let second = first + 1; second < balls.length; second += 1) {
+        const left = balls[first];
+        const right = balls[second];
+        const pair = first * balls.length + second;
+        const dx = right.x - left.x;
+        const dy = right.y - left.y;
+        const dz = right.z - left.z;
+        const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        const overlap = 2 * radius - distance;
+        if (overlap <= 0 || distance < 1e-6) {
+          if (overlap < -1e-6) touching.delete(pair);
+          continue;
+        }
+        const nx = dx / distance;
+        const ny = dy / distance;
+        const nz = dz / distance;
+        const closing = (left.vx - right.vx) * nx + (left.vy - right.vy) * ny + (left.vz - right.vz) * nz;
+        if (!touching.has(pair) && closing > 0.025) {
+          strongestImpact = Math.max(strongestImpact, closing);
+          touching.add(pair);
+        }
+        const force = contactStiffness * overlap * Math.sqrt(overlap) * Math.max(0, 1 + contactLoss * closing);
+        const forcePerMassLength = force / (mass * length);
+        applyContact(left, -forcePerMassLength, nx, ny, nz);
+        applyContact(right, forcePerMassLength, nx, ny, nz);
       }
-      const nx = dx / distance;
-      const ny = dy / distance;
-      const closing = (left.vx - right.vx) * nx + (left.vy - right.vy) * ny;
-      if (!left.touching && closing > 0.025) {
-        strongestImpact = Math.max(strongestImpact, closing);
-        left.touching = true;
-      }
-      const force = contactStiffness * overlap * Math.sqrt(overlap) * Math.max(0, 1 + contactLoss * closing);
-      const torquePerInertia = force / (mass * length);
-      left.acceleration -= torquePerInertia * (left.cos * nx - left.sin * ny);
-      right.acceleration += torquePerInertia * (right.cos * nx - right.sin * ny);
     }
     for (const ball of balls) {
       if (ball.held) continue;
       ball.omega += ball.acceleration * stepSize;
       ball.angle += ball.omega * stepSize;
+      ball.depthRate += ball.depthAcceleration * stepSize;
+      ball.depth += ball.depthRate * stepSize;
+      // The suspension has finite clearance before a ball reaches the frame.
+      if (Math.abs(ball.depth) > 1.1) {
+        ball.depth = Math.sign(ball.depth) * 1.1;
+        ball.depthRate *= -.35;
+      }
     }
     return strongestImpact;
+  }
+
+  function applyContact(ball, force, nx, ny, nz) {
+    ball.acceleration += force * (ball.cos * nx - ball.sin * ny) / ball.cosDepth;
+    ball.depthAcceleration += force * (-ball.sinDepth * (ball.sin * nx + ball.cos * ny) + ball.cosDepth * nz);
   }
 
   function readings() {
@@ -91,10 +116,11 @@
     let ke = 0;
     let pe = 0;
     for (const ball of balls) {
-      const speed = length * ball.omega;
-      px += mass * speed * Math.cos(ball.angle);
-      ke += mass * speed * speed / 2;
-      pe += mass * gravity * length * (1 - Math.cos(ball.angle));
+      const inPlaneSpeed = length * Math.cos(ball.depth) * ball.omega;
+      const depthSpeed = length * ball.depthRate;
+      px += mass * (inPlaneSpeed * Math.cos(ball.angle) - depthSpeed * Math.sin(ball.angle) * Math.sin(ball.depth));
+      ke += mass * (inPlaneSpeed ** 2 + depthSpeed ** 2) / 2;
+      pe += mass * gravity * length * (1 - Math.cos(ball.angle) * Math.cos(ball.depth));
     }
     momentum.value = (Math.abs(px) < .0005 ? '0.000' : px.toFixed(3)) + ' kg·m/s';
     kinetic.value = (ke * 1000).toFixed(1) + ' mJ';
@@ -118,7 +144,7 @@
       lastReading = time;
     }
     draw();
-    const moving = balls.some(ball => !ball.held && (Math.abs(ball.angle) > .002 || Math.abs(ball.omega) > .014));
+    const moving = balls.some(ball => !ball.held && (Math.hypot(ball.angle, ball.depth) > .002 || Math.hypot(ball.omega, ball.depthRate) > .014));
     if (moving) frame = requestAnimationFrame(animate);
     else {
       stopFrame();
@@ -126,6 +152,8 @@
         if (!ball.held) {
           ball.angle = 0;
           ball.omega = 0;
+          ball.depth = 0;
+          ball.depthRate = 0;
         }
       }
       readings();
@@ -141,8 +169,8 @@
     const ball = balls[index];
     return {
       pivot: geometry.center + ball.pivot * geometry.scale,
-      x: geometry.center + (ball.pivot + length * Math.sin(ball.angle)) * geometry.scale,
-      y: geometry.rail + length * Math.cos(ball.angle) * geometry.scale
+      x: geometry.center + (ball.pivot + length * Math.sin(ball.angle) * Math.cos(ball.depth)) * geometry.scale,
+      y: geometry.rail + length * (Math.cos(ball.angle) * Math.cos(ball.depth) - .55 * Math.sin(ball.depth)) * geometry.scale
     };
   }
 
@@ -194,7 +222,8 @@
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
-    geometry = { width, height, center: width / 2, rail: height * .14,
+    const center = width * (matchMedia('(min-width: 801px)').matches ? .42 : .50);
+    geometry = { width, height, center, rail: height * .14,
       scale: Math.min(width * 1.65, height * 2.65) };
     const tokens = getComputedStyle(canvas);
     palette = {
@@ -215,7 +244,10 @@
   function syncHolds() {
     for (const [index, ball] of balls.entries()) {
       ball.held = keyboardHolds.has(index) || Boolean(drag?.indices.includes(index));
-      if (ball.held) ball.omega = 0;
+      if (ball.held) {
+        ball.omega = 0;
+        ball.depthRate = 0;
+      }
     }
     const held = keyboardHolds.has(Number(selection.value));
     grip.textContent = held ? 'Release held ball' : 'Hold ball';
@@ -236,7 +268,8 @@
     drag = null;
     canvas.classList.remove('is-dragging');
     keyboardHolds.clear();
-    for (const ball of balls) Object.assign(ball, { angle: 0, omega: 0, touching: false });
+    touching.clear();
+    for (const ball of balls) Object.assign(ball, { angle: 0, omega: 0, depth: 0, depthRate: 0 });
     syncHolds();
     paused = false;
     pause.textContent = 'Pause';
@@ -267,9 +300,10 @@
     const index = hit(event);
     if (index < 0) return;
     const side = index === 0 ? -1 : index === balls.length - 1 ? 1 : 0;
-    const alreadyMoving = balls.some(ball => Math.abs(ball.omega) > .06);
+    const alreadyMoving = balls.some(ball => Math.hypot(ball.omega, ball.depthRate) > .06);
     const indices = side && !alreadyMoving ? group(side) : [index];
-    drag = { pointer: event.pointerId, indices, side, x: event.clientX, initial: indices.map(id => balls[id].angle) };
+    drag = { pointer: event.pointerId, indices, side, x: event.clientX, y: event.clientY,
+      initial: indices.map(id => balls[id].angle), depth: balls[index].depth };
     canvas.setPointerCapture(event.pointerId);
     canvas.classList.add('is-dragging');
     syncHolds();
@@ -283,8 +317,16 @@
       canvas.classList.toggle('is-grabbable', hit(event) >= 0);
       return;
     }
-    if (!drag.side || drag.pointer !== event.pointerId) return;
+    if (drag.pointer !== event.pointerId) return;
     const delta = (event.clientX - drag.x) / (length * geometry.scale);
+    if (!drag.side) {
+      const up = (drag.y - event.clientY) / (length * geometry.scale);
+      const ball = balls[drag.indices[0]];
+      ball.depth = Math.max(-maxLift, Math.min(maxLift, drag.depth + up + delta * .72));
+      readings();
+      draw();
+      return;
+    }
     for (const [offset, id] of drag.indices.entries()) {
       const initial = drag.initial[offset];
       const towardOutside = drag.side * (initial + delta);
@@ -311,7 +353,7 @@
       const lifted = group(side);
       for (const index of lifted) {
         keyboardHolds.delete(index);
-        Object.assign(balls[index], { angle: .42 * side, omega: 0, touching: false });
+        Object.assign(balls[index], { angle: .42 * side, omega: 0, depth: 0, depthRate: 0 });
       }
       syncHolds();
       setPaused(false);

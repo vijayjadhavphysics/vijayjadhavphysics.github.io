@@ -13,14 +13,14 @@
     catch { /* The controls still work if storage is blocked. */ }
   }
 
-  let theme = getPreference(themeKey) || 'auto';
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  let theme = getPreference(themeKey);
   let soundOn = getPreference(soundKey) !== 'off';
 
   function applyTheme() {
-    const hour = new Date().getHours();
     const active = theme === 'day' || theme === 'night'
       ? theme
-      : (hour >= 6 && hour < 18 ? 'day' : 'night');
+      : (systemTheme.matches ? 'night' : 'day');
     if (root.dataset.theme !== active) {
       root.dataset.theme = active;
       window.dispatchEvent(new Event('physicsthemechange'));
@@ -99,6 +99,14 @@
       if (masterGain) masterGain.gain.setValueAtTime(Number(soundOn), context.currentTime);
     }
 
+    function renderTheme() {
+      applyTheme();
+      const next = root.dataset.theme === 'day' ? 'night' : 'day';
+      const label = 'Switch to ' + next + ' mode';
+      themeControl.setAttribute('aria-label', label);
+      themeControl.title = label;
+    }
+
     function playImpact(speed) {
       if (!soundOn || context?.state !== 'running') return;
       const start = context.currentTime;
@@ -136,14 +144,14 @@
       }
     }
 
-    themeControl.value = theme;
+    renderTheme();
     renderSound();
     toolbar.hidden = false;
 
-    themeControl.addEventListener('change', () => {
-      theme = themeControl.value;
+    themeControl.addEventListener('click', () => {
+      theme = root.dataset.theme === 'day' ? 'night' : 'day';
       savePreference(themeKey, theme);
-      applyTheme();
+      renderTheme();
     });
     soundControl.addEventListener('click', () => {
       soundOn = !soundOn;
@@ -161,17 +169,13 @@
     window.addEventListener('cradleimpact', event => playImpact(event.detail.speed));
     window.addEventListener('storage', event => {
       if (event.key === themeKey) {
-        theme = event.newValue || 'auto';
-        themeControl.value = theme;
-        applyTheme();
+        theme = event.newValue;
+        renderTheme();
       } else if (event.key === soundKey) {
         soundOn = event.newValue !== 'off';
         renderSound();
       }
     });
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) applyTheme();
-    });
-    setInterval(applyTheme, 60_000);
+    systemTheme.addEventListener('change', renderTheme);
   });
 })();

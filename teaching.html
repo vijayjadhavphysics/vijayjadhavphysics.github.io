@@ -6,91 +6,41 @@
   <meta name="description" content="Teaching &amp; simulations · Experiments in Physics with Dr. Vijay Jadhav.">
   <title>Teaching &amp; simulations • Dr. Vijay Jadhav</title>
   <script src="preferences.js"></script>
+  <link rel="icon" href="pendulum.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script src="pendulum.js" defer></script>
-  <script src="geogebra.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead" id="top">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">VJ</span><span>Dr. Vijay Jadhav</span></a>
+      <a class="brand" href="index.html"><span class="monogram" aria-hidden="true"></span><span>Dr. Vijay Jadhav</span></a>
       <nav aria-label="Main navigation">
-        <a href="index.html">About</a>
+        <a href="index.html#about">About</a>
         <a href="experiments.html">Experiments</a>
         <a href="teaching.html" aria-current="page">Teaching</a>
         <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
         <a href="library.html">Library</a>
         <a href="contact.html">Contact</a>
+        <a href="index.html#stories">Motivation</a>
       </nav>
       <div class="site-preferences" hidden>
-        <div class="theme-picker">
+        <button id="site-theme" type="button" aria-label="Switch theme">
           <svg class="nav-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="nav-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13.3A9.2 9.2 0 0 1 10.7 3 9.2 9.2 0 1 0 21 13.3Z"/></svg>
-          <label class="visually-hidden" for="site-theme">Theme</label>
-          <select id="site-theme"><option value="auto">Auto</option><option value="day">Day</option><option value="night">Night</option></select>
-        </div>
+        </button>
         <button id="site-sound" type="button" aria-label="Sound" aria-pressed="true" title="Mute sound"><svg class="nav-icon icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg><svg class="nav-icon icon-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 10 5 5m0-5-5 5"/></svg><span class="visually-hidden" id="sound-state">Sound on</span></button>
       </div>
     </div>
   </header>
   <main id="main">
-    <section class="teaching-band" id="teaching" aria-labelledby="teaching-title">
-      <div class="wrap content-section">
-        <header class="section-heading">
-          <div><h1 id="teaching-title" class="page-title">Teaching &amp; simulations</h1><p>Use the models to make a prediction, then compare it with a bench measurement.</p></div>
-        </header>
-        <div class="teaching-grid lab-links">
-          <article class="learning-card" id="diode-lab"><h3>Diode I–V virtual lab</h3><p>Connect the meters, choose the diode and its bias, and build an I–V curve from your own readings.</p><a class="text-link" href="diode.html">Open diode lab →</a></article>
-          <article class="learning-card" id="archimedes"><h3>Archimedes’ principle</h3><p>Lower a block into a tank, compare apparent and actual weight, then explore floating and sinking.</p><a class="text-link" href="buoyancy.html">Open buoyancy labs →</a></article>
-        </div>
-        <section class="instrument pendulum-lab" id="pendulum-lab" aria-labelledby="pendulum-title">
-          <div class="instrument-heading">
-            <h3 id="pendulum-title">Simple pendulum</h3>
-            <span>Small-angle model</span>
-          </div>
-          <div class="instrument-display">
-            <canvas id="pendulum" width="540" height="238" role="img" aria-label="Diagram of a pendulum and its equilibrium position"></canvas>
-            <div class="readout"><span>Predicted period</span><output id="period" for="length gravity">1.74 s</output></div>
-            <span class="formula" aria-label="T equals two pi times the square root of L over g">T = 2π√(L/g)</span>
-          </div>
-          <div class="controls">
-            <div class="slider-control">
-              <label for="length">Length <output id="length-value" for="length">0.75 m</output></label>
-              <input id="length" type="range" min="0.25" max="1.50" step="0.05" value="0.75">
-            </div>
-            <div class="gravity-control">
-              <label for="gravity">Gravity</label>
-              <select id="gravity">
-                <option value="9.81">Earth</option><option value="1.62">Moon</option><option value="3.71">Mars</option>
-              </select>
-            </div>
-            <button id="play" class="play-button" type="button">Start</button>
-          </div>
-          <noscript><p class="model-note">Enable JavaScript to change the pendulum length and gravity.</p></noscript>
-        </section>
-        <div class="teaching-grid">
-          <article class="learning-card">
-            <p class="category">Mechanics</p>
-            <h3>From prediction to measurement</h3>
-            <p>Change the string length and gravity. Compare the predicted periods on Earth and the Moon, then use the lab guide to measure the period on a real setup.</p>
-            <a class="text-link" href="experiments.html">Find the pendulum lab guide ↑</a>
-          </article>
-          <article class="learning-card" id="geogebra">
-            <p class="category">Mathematical physics</p>
-            <h3>Visualizing equations with GeoGebra</h3>
-            <p>Explore simple harmonic motion. In the graphing calculator, enter <code>f(x) = a cos(b x + c)</code> and add sliders for <code>a</code>, <code>b</code> and <code>c</code>. Set <code>b &gt; 0</code> and see which slider changes amplitude, period or phase.</p>
-            <div class="teaching-links">
-              <a class="text-link" href="https://www.geogebra.org/m/uwepeuxq">Simple harmonic motion activity ↗</a>
-              <a class="text-link" href="https://www.geogebra.org/graphing">Graphing calculator ↗</a>
-              <a class="text-link" href="https://www.geogebra.org/u/vijayjadhav">Dr. Jadhav’s GeoGebra profile ↗</a>
-            </div>
-          </article>
-        </div>
-        <div class="learning-card geo-panel">
-          <button class="button secondary" type="button" id="launch-geogebra" hidden>Load interactive GeoGebra graph</button>
-          <p class="model-note" id="geogebra-status" role="status"></p>
-          <div id="geogebra-graph" aria-label="Interactive GeoGebra graph of a cosine function"></div>
-        </div>
+    <section class="wrap content-section" aria-labelledby="teaching-title">
+      <h1 id="teaching-title" class="page-title">Teaching</h1>
+      <p class="lab-intro-copy">Use a prediction, a measurement and a comparison to turn each simulation into an experiment.</p>
+      <div class="teaching-grid">
+        <article class="learning-card" id="pendulum-lab"><h2>Mechanics</h2><p>Measure a pendulum period and compare spring force with extension. Plot a straight line and explain what its slope tells you.</p><a class="text-link" href="experiments.html#pendulum-lab">Simple pendulum →</a> · <a class="text-link" href="experiments.html#hooke-lab">Hooke’s law →</a></article>
+        <article class="learning-card" id="diode-lab"><h2>Electronics</h2><p>Compare a fixed resistor with a diode. Record current as you vary the voltage, and explain why their plots differ.</p><a class="text-link" href="experiments.html#ohm-lab">Ohm’s law →</a> · <a class="text-link" href="diode.html">Diode I–V lab →</a></article>
+        <article class="learning-card" id="archimedes"><h2>Fluid physics</h2><p>Test whether the drop in apparent weight is equal to the weight of displaced liquid.</p><a class="text-link" href="buoyancy.html">Archimedes labs →</a></article>
+        <article class="learning-card" id="geogebra"><h2>Mathematical physics</h2><p>Compare mathematical models by changing their parameters one at a time.</p><a class="text-link" href="experiments.html#geogebra">Graphing with GeoGebra →</a></article>
       </div>
     </section>
   </main>

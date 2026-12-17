@@ -2,8 +2,8 @@
   const oldSections = {
     '#experiments': 'experiments.html',
     '#teaching': 'teaching.html',
-    '#pendulum-lab': 'teaching.html#pendulum-lab',
-    '#geogebra': 'teaching.html#geogebra',
+    '#pendulum-lab': 'experiments.html#pendulum-lab',
+    '#geogebra': 'experiments.html#geogebra',
     '#diode-lab': 'diode.html',
     '#research': 'research.html',
     '#contact': 'contact.html'

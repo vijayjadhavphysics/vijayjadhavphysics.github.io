@@ -2,7 +2,6 @@
   const get = PhysicsLab.element;
   const type = get('diode-type');
   const resistance = get('diode-resistance');
-  const polarity = get('diode-polarity');
   const supply = get('diode-voltage');
   const circuit = get('diode-circuit');
   const chart = get('diode-chart');
@@ -30,7 +29,7 @@
   }
 
   function measure() {
-    const source = Number(supply.value) * Number(polarity.value);
+    const source = Number(supply.value);
     const resistor = Number(resistance.value);
     const model = diodes[type.value];
     let lower = Math.min(0, source);
@@ -89,9 +88,9 @@
     path([[334, 146], [334, 202], [63, 202], [63, 164]]);
     ctx.strokeStyle = ink;
     ctx.strokeRect(40, 96, 46, 68);
-    ctx.fillText(polarity.value === '1' ? '+' : '−', 63, 115);
+    ctx.fillText(Number(supply.value) < 0 ? '−' : '+', 63, 115);
     ctx.fillText('DC', 63, 135);
-    ctx.fillText(polarity.value === '1' ? '−' : '+', 63, 153);
+    ctx.fillText(Number(supply.value) < 0 ? '+' : '−', 63, 153);
     ctx.fillText('Power', 123, 20);
     ctx.fillText(resistance.selectedOptions[0].textContent, 209, 29);
     circle(282, 51, 'A', connected.ammeter);
@@ -105,7 +104,7 @@
     if (type.value === 'led') {
       path([[349, 119], [359, 112], [355, 112]]);
       path([[354, 127], [364, 120], [360, 120]]);
-      if (ready && polarity.value === '1' && measure().current > .2) {
+      if (ready && Number(supply.value) > 0 && measure().current > .2) {
         ctx.fillStyle = '#c94c38';
         ctx.beginPath();
         ctx.arc(364, 103, 5, 0, 2 * Math.PI);
@@ -180,6 +179,8 @@
     const live = connected.power && connected.ammeter;
     const reading = measure();
     get('diode-v-supply').value = reading.source.toFixed(2) + ' V';
+    get('diode-bias-state').textContent = reading.source > 0 ? 'Forward bias'
+      : reading.source < 0 ? 'Reverse bias' : 'Zero bias';
     get('diode-v-read').value = live && connected.voltmeter ? reading.voltage.toFixed(3) + ' V' : '—';
     get('diode-i-read').value = live ? meterCurrent(reading.current) : '—';
     record.disabled = !(live && connected.voltmeter);
@@ -207,7 +208,11 @@
       update();
     });
   }
-  for (const input of [type, resistance, polarity, supply]) input.addEventListener('input', update);
+  get('diode-zero').addEventListener('click', () => {
+    supply.value = '0';
+    update();
+  });
+  for (const input of [type, resistance, supply]) input.addEventListener('input', update);
   window.addEventListener('physicsthemechange', update);
   const observer = new ResizeObserver(update);
   observer.observe(circuit);
