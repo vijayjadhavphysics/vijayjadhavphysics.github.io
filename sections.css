@@ -1,35 +1,49 @@
-body { caret-color: transparent; cursor: default; --scene: url("experiment-setups.png"); --focus: center; }
+body { caret-color: transparent; cursor: default; }
 input, textarea, [contenteditable="true"] { caret-color: auto; }
 input:not([type="range"]), textarea { cursor: text; }
-.page-library, .page-publications { --scene: url("book-covers.webp"); }
-.page-teaching, .page-buoyancy { --focus: left; }
-.page-contact, .page-diode, .page-research { --focus: right; }
-main h1:not(#open-title), #about-title, #plots-title, #directory-title, .demo h2, .lab-page > .virtual-bench > h2 {
+
+.page-experiments { --scene: url("banners/experiments.webp"); }
+.page-teaching { --scene: url("banners/teaching.webp"); }
+.page-research { --scene: url("banners/research.webp"); }
+.page-publications { --scene: url("banners/publications.webp"); }
+.page-library { --scene: url("banners/library.webp"); }
+.page-contact { --scene: url("banners/contact.webp"); }
+.page-diode { --scene: url("banners/diode.webp"); }
+.page-buoyancy { --scene: url("banners/buoyancy.webp"); }
+
+.research-band .research-layout { grid-template-columns: minmax(0, 1fr); }
+.contact-band .contact-layout > div { flex-basis: 100%; }
+main h1:not(#open-title) {
   position: relative;
   isolation: isolate;
-  padding: clamp(1.8rem, 4vw, 4rem) 1rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 .2em;
+  min-height: clamp(190px, 27vw, 355px);
+  padding: 1.4rem clamp(1rem, 4vw, 3rem);
+  border-radius: 16px;
+  overflow: hidden;
   overflow-wrap: anywhere;
+  color: white;
+  background: #172029 var(--scene) 68% center / cover no-repeat;
+  text-shadow: 0 2px 10px #0008;
 }
-main h1:not(#open-title)::before, #about-title::before, #plots-title::before, #directory-title::before, .demo h2::before, .lab-page > .virtual-bench > h2::before, .cradle-opening-stage::before {
+main h1:not(#open-title)::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -2;
-  background: var(--scene) var(--focus) center / 170% auto no-repeat;
-  mask-image: linear-gradient(transparent, black 21%, black 79%, transparent), linear-gradient(90deg, transparent, black 12%, black 87%, transparent);
-  mask-composite: intersect;
-  opacity: .66;
-}
-main h1:not(#open-title)::after, #about-title::after, #plots-title::after, #directory-title::after, .demo h2::after, .lab-page > .virtual-bench > h2::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
   z-index: -1;
-  background: color-mix(in srgb, var(--bg) 84%, transparent);
-  backdrop-filter: blur(14px);
-  mask-image: radial-gradient(ellipse 85% 71% at 32% 50%, black 30%, #000e 51%, transparent 90%);
+  background: linear-gradient(90deg, #06121bc9, #06121b99 37%, transparent 72%);
+  backdrop-filter: blur(9px);
+  mask-image: linear-gradient(90deg, black 26%, transparent 64%);
 }
-.cradle-opening-stage::before { opacity: .14; filter: blur(5px); mask-image: radial-gradient(ellipse at 70% 50%,black,transparent 72%); }
+.library-hero h1 em { color: inherit; }
+main #research-title.page-title { font-size: clamp(2.4rem, 6vw, 5.6rem); }
+.page-diode main h1.page-title, .page-buoyancy main h1.page-title {
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  padding-right: 40%;
+}
 .section-heading > div:first-child, .contact-layout > div { flex: 1 1 70%; }
 main .section-quote { box-sizing: border-box; max-width: 860px; margin: 1.5rem auto 3rem; padding: clamp(1rem,3vw,2rem); border: 1px solid var(--line); background: var(--panel); border-radius: 16px; }
 .section-quote blockquote { text-wrap: balance; }
@@ -58,7 +72,17 @@ main .section-quote { box-sizing: border-box; max-width: 860px; margin: 1.5rem a
 .comparison canvas { width: 100%; max-width: 320px; display: block; margin: auto; }
 .comparison output { font-weight: bold; }
 @media (max-width: 680px) {
-  main h1:not(#open-title)::after { mask-image: linear-gradient(90deg, black 60%, #000a); }
-  main h1:not(#open-title) { font-size: clamp(2rem, 9vw, 3rem); }
-  .cradle-opening-stage::before { background-size: cover; }
+  main h1:not(#open-title), main #research-title.page-title,
+  .page-diode main h1.page-title, .page-buoyancy main h1.page-title {
+    min-height: 210px;
+    font-size: clamp(1.8rem, 7.6vw, 3rem);
+    align-content: end;
+    align-items: end;
+    padding: 1rem;
+    background-position: 78% center;
+  }
+  main h1:not(#open-title)::before {
+    background: linear-gradient(0deg, #071019ed, #071019a6 32%, transparent 70%);
+    mask-image: linear-gradient(0deg, black 12%, transparent 53%);
+  }
 }
