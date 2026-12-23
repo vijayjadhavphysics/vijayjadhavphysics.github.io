@@ -8,10 +8,11 @@
   <script src="preferences.js"></script>
   <link rel="icon" href="pendulum.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sections.css">
   <script src="lab-tools.js" defer></script>
   <script src="diodes.js" defer></script>
 </head>
-<body>
+<body class="page-diode">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead" id="top">
     <div class="wrap header-inner">
@@ -35,7 +36,7 @@
   </header>
   <main id="main">
     <header class="wrap content-section lab-intro">
-      <a class="text-link" href="teaching.html">← Teaching &amp; simulations</a>
+      <a class="text-link" href="experiments.html">← Experiments</a>
       <h1 class="page-title">Diode I–V virtual lab</h1>
       <p>Build a circuit with a resistor, a diode and two meters. Record current against the voltage across the diode, then compare how different diodes behave in forward and reverse bias.</p>
     </header>
@@ -80,6 +81,8 @@
       </div>
       <section class="learning-card lab-notes"><h2>Try it</h2><ol><li>Connect both meters, switch on the DC supply, then sweep from zero towards positive voltages in small steps and record a reading at each step.</li><li>Return the supply to zero, then sweep towards negative voltages to measure reverse bias on the same plot. Use the Zener to observe reverse breakdown near 5.1 V across the diode.</li><li>Change the series resistor. Compare the operating point at the same supply voltage with the diode’s measured I–V curve.</li></ol><p>The simulation uses representative diode parameters and ideal meters. The recorded readings are model values.</p><p class="teaching-links"><a class="text-link" href="https://vlab.amrita.edu/?brch=221&amp;cnt=1&amp;sim=976&amp;sub=3">Amrita VLab diode characteristics ↗</a><a class="text-link" href="https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc-virtual-lab">PhET DC circuit lab ↗</a></p></section>
     </section>
+  <div class="wrap"><div class="method"><h3>Theory</h3><p>A junction conducts readily in forward bias. Reverse current stays small until breakdown. A series resistor limits current.</p>
+<h3>In the simulation</h3><p>Connect the meters and sweep through zero. Record the diode voltage and current at each step.</p><h3>At the bench</h3><p>With the supply off, connect a diode and limiting resistor in series with an ammeter. Measure across the diode. Increase DC voltage in small steps, return to zero and reverse the diode. Stay within its ratings.</p></div></div>  <aside class="wrap section-quote" ><blockquote>“Reverse the leads and the circuit asks a different question.”</blockquote></aside>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><span>Dr. Vijay Jadhav · Experiments in Physics</span><a href="#top">Back to top ↑</a></div></footer>
 </body>

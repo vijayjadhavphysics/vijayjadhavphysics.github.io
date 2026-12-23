@@ -8,10 +8,11 @@
   <script src="preferences.js"></script>
   <link rel="icon" href="pendulum.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sections.css">
   <script src="cradle.js" defer></script>
   <script src="legacy-links.js" defer></script>
 </head>
-<body>
+<body class="page-index">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead" id="top">
     <div class="wrap header-inner">
@@ -46,7 +47,7 @@
           <canvas id="cradle" role="img" aria-label="Interactive Newton’s cradle with five balls hanging from strings. Drag a ball or open the full simulation for keyboard controls."></canvas>
           <aside class="cradle-guide" aria-label="About Newton’s cradle">
             <strong>Newton’s cradle</strong>
-            <p>Pull and release a ball to see how collisions transfer momentum. End balls swing sideways. Middle balls can swing toward or away from you.</p>
+            <p>Drag any ball sideways and release. Catch a moving ball to hold it still, then pull again for a new swing.</p>
           </aside>
         </div>
         <details class="cradle-expanded">
@@ -65,18 +66,14 @@
             <div><dt>Left–right momentum</dt><dd><output id="cradle-momentum">0.000 kg·m/s</output></dd></div>
             <div><dt>Kinetic energy</dt><dd><output id="cradle-kinetic">0.0 mJ</output></dd></div>
             <div><dt>Gravitational potential energy</dt><dd><output id="cradle-potential">0.0 mJ</output></dd></div>
+            <div><dt>Total energy</dt><dd><output id="cradle-total">0.0 mJ</output></dd></div>
             <div><dt>Last closing speed</dt><dd><output id="cradle-impact">0.00 m/s</output></dd></div>
           </dl>
-          <p class="model-note">Five 55 g balls on 24 cm strings. Rightward momentum is positive. Middle balls can be pulled toward or away from you. The model allows small losses during contact. Pulling or holding a ball applies an external force. <a href="https://doi.org/10.1119/1.1783898">The contact model ↗</a></p>
+          <p class="model-note">Five 55 g balls on 24 cm strings. Rightward momentum is positive. Each string has a fixed length. Collisions transfer speed between neighbours with a small energy loss. A held ball acts as a fixed stop.</p>
           </div>
         </details>
         <span class="visually-hidden" id="cradle-status" role="status"></span>
         <noscript><p>Enable JavaScript to use the cradle.</p></noscript>
-        <div class="section-quote">
-          <figure><blockquote>“Nothing is too wonderful to be true, if it be consistent with the laws of nature.”</blockquote><figcaption>Michael Faraday · Laboratory notebook, 1849</figcaption></figure>
-          <p>Faraday went on to say that experiment is the best way to test that consistency. His Christmas Lectures used an ordinary candle to investigate combustion. Try the same approach with the cradle: predict how many balls will swing out when you release two, then test it.</p>
-          <p class="teaching-links"><a class="text-link" href="https://www.gutenberg.org/cache/epub/74864/pg74864-images.html">Notebook quotation ↗</a><a class="text-link" href="https://www.gutenberg.org/ebooks/14474">Faraday’s candle lectures ↗</a></p>
-        </div>
       </div>
     </section>
     <section class="wrap content-section profile-layout about-first" id="about" aria-labelledby="about-title">
@@ -85,13 +82,8 @@
         <p class="eyebrow">Experiments in Physics · B. K. Birla College</p>
         <h2 id="about-title">About Dr. Vijay Jadhav</h2>
         <p>Dr. Vijay Jadhav teaches physics at B. K. Birla College of Arts, Science and Commerce in Kalyan. His research spans the effects of ion irradiation on materials, crystal growth and the behaviour of electrodes in batteries and fuel cells. His Google Scholar profile also lists density functional theory and computational physics among his interests.</p>
-        <p>This site brings those interests into the classroom through bench experiments, interactive models and a reading library. The lab guides ask students to make a prediction, collect data and explain where the measurements depart from the model.</p>
+        <p>This site brings those interests into the classroom through bench experiments, interactive models and a reading library. The experiments ask students to make a prediction, collect data and explain where the measurements depart from the model.</p>
         <a class="text-link" href="https://bkbirlacollegekalyan.irins.org/profile/450717">Institutional profile <span aria-hidden="true">↗</span></a>
-        <div class="section-quote" id="stories">
-          <figure><blockquote>“If I have seen further it is by standing on the shoulders of giants.”</blockquote><figcaption>Isaac Newton · Letter to Robert Hooke, 1676</figcaption></figure>
-          <p>Newton wrote this during an exchange about optics with Hooke. It reflects a habit shared by teaching and research: start by understanding how someone else made a measurement, then see what you can test or improve.</p>
-          <a class="text-link" href="https://newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018">The Newton Project at Oxford ↗</a>
-        </div>
       </div>
     </section>
     <section class="wrap content-section section-directory" aria-labelledby="directory-title">
@@ -105,6 +97,7 @@
         <a href="contact.html">Contact <span aria-hidden="true">↗</span></a>
       </div>
     </section>
+    <aside class="wrap section-quote" id="stories"><figure><blockquote>“Nothing is too wonderful to be true, if it be consistent with the laws of nature.”</blockquote><figcaption>Michael Faraday · Laboratory notebook, 1849</figcaption></figure><p>Faraday used a candle to explore combustion in his Christmas Lectures. Try his approach here. Predict how many balls will swing out when you release two, then test it. <a href="https://www.gutenberg.org/cache/epub/74864/pg74864-images.html">Notebook source ↗</a></p></aside>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><span>Dr. Vijay Jadhav · Experiments in Physics</span><a href="#top">Back to top ↑</a></div></footer>
 </body>

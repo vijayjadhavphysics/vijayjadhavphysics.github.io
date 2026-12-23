@@ -1,0 +1,64 @@
+body { caret-color: transparent; cursor: default; --scene: url("experiment-setups.png"); --focus: center; }
+input, textarea, [contenteditable="true"] { caret-color: auto; }
+input:not([type="range"]), textarea { cursor: text; }
+.page-library, .page-publications { --scene: url("book-covers.webp"); }
+.page-teaching, .page-buoyancy { --focus: left; }
+.page-contact, .page-diode, .page-research { --focus: right; }
+main h1:not(#open-title), #about-title, #plots-title, #directory-title, .demo h2, .lab-page > .virtual-bench > h2 {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1.8rem, 4vw, 4rem) 1rem;
+  overflow-wrap: anywhere;
+}
+main h1:not(#open-title)::before, #about-title::before, #plots-title::before, #directory-title::before, .demo h2::before, .lab-page > .virtual-bench > h2::before, .cradle-opening-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--scene) var(--focus) center / 170% auto no-repeat;
+  mask-image: linear-gradient(transparent, black 21%, black 79%, transparent), linear-gradient(90deg, transparent, black 12%, black 87%, transparent);
+  mask-composite: intersect;
+  opacity: .66;
+}
+main h1:not(#open-title)::after, #about-title::after, #plots-title::after, #directory-title::after, .demo h2::after, .lab-page > .virtual-bench > h2::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(14px);
+  mask-image: radial-gradient(ellipse 85% 71% at 32% 50%, black 30%, #000e 51%, transparent 90%);
+}
+.cradle-opening-stage::before { opacity: .14; filter: blur(5px); mask-image: radial-gradient(ellipse at 70% 50%,black,transparent 72%); }
+.section-heading > div:first-child, .contact-layout > div { flex: 1 1 70%; }
+main .section-quote { box-sizing: border-box; max-width: 860px; margin: 1.5rem auto 3rem; padding: clamp(1rem,3vw,2rem); border: 1px solid var(--line); background: var(--panel); border-radius: 16px; }
+.section-quote blockquote { text-wrap: balance; }
+.message, .method { max-width: 720px; padding: 1.2rem 0 2rem; margin-inline: auto; }
+.message { display: grid; gap: 1rem; }
+.message input, .message textarea, .comparison select { display: block; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--field-line); border-radius: 8px; width: 100%; padding: .65rem; margin-top: .3rem; }
+.message input[hidden], .message input[type=hidden], #catalogue[hidden], .demo[hidden] { display: none; }
+.message button { justify-self: start; }
+.message textarea { resize: vertical; }
+#catalogue .learning-card { text-decoration: none; }
+#catalogue .learning-card:hover { border-color: var(--ink); }
+#catalogue h2 { font-size: 1.55rem; margin-bottom: .6rem; }
+.demo .instrument { margin-top: 1rem; }
+.method h3 { margin: 1rem 0 .3rem; font-size: 1.35rem; }
+.knobs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,185px),1fr)); gap: 1rem; }
+.knobs input { display: block; width: 100%; }
+.knobs output { font-weight: bold; }
+.apparatus canvas { width: 100%; height: 290px; margin: 1rem 0; }
+.apparatus button { margin: .6rem .5rem 0 0; }
+.results { font-variant-numeric: tabular-nums; margin-block: 1rem; }
+.results div { display: grid; grid-template-columns: 2rem 1fr 6.5rem; align-items: center; gap: .35rem; }
+.results progress { width: 100%; accent-color: #368ab0; }
+.results div:nth-child(3) progress { accent-color: #d07935; }
+.results div:last-child progress { accent-color: #39967b; }
+.comparison { margin-block: 1rem; }
+.comparison canvas { width: 100%; max-width: 320px; display: block; margin: auto; }
+.comparison output { font-weight: bold; }
+@media (max-width: 680px) {
+  main h1:not(#open-title)::after { mask-image: linear-gradient(90deg, black 60%, #000a); }
+  main h1:not(#open-title) { font-size: clamp(2rem, 9vw, 3rem); }
+  .cradle-opening-stage::before { background-size: cover; }
+}
